@@ -123,6 +123,21 @@ The installer passed archive extraction against 5,829 required files, patch appl
 
 The app is signed locally and uses its own sandbox under `~/Library/Containers/local.m2sustained.portkit`. It won't import saves from another build automatically. Keep your original ZIP and back up saves before removing an installation. The finished app contains your game files. **Keep it private.**
 
+## Support
+
+I got GTA V running on a fanless MacBook Air. Now I’m trying to get my ChatGPT subscription to run on spare change. 🪙
+
+If the kit helped, you can chip in any amount toward the ChatGPT subscription I use for development. The kit is free either way. A GitHub star also works, though my bank keeps declining those.
+
+<details>
+<summary>Buy me a coffee ☕</summary>
+
+[![Buy Me a Coffee QR code](assets/support.png)](https://www.buymeacoffee.com/rawnav)
+
+Scan the QR code or [visit Buy Me a Coffee](https://www.buymeacoffee.com/rawnav).
+
+</details>
+
 ## Development
 
 [Installer and embedded patch](./M2PortKit.py) · [Archive tests](./tests/test_archive.py) · [Upstream source](https://github.com/dedsec1911/gta5-macos-port/tree/57be6ebccc1b56b5c7059a9b2866bf3955d80694) · [Upstream MIT notice](./UPSTREAM-LICENSE.txt)
