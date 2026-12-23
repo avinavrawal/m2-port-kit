@@ -4,10 +4,20 @@
 
 Build a local GTA V app from your own compatible ZIP. M2 Port Kit opens a native file picker, checks the archive, builds the port on your Mac and applies the **Sustained** profile on first launch.
 
-[Install](#install) · [Graphics](#graphics) · [Troubleshooting](#troubleshooting) · [Development](#development)
+[Gallery](#gallery) · [Install](#install) · [Graphics](#graphics) · [Performance](#performance) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
 > [!IMPORTANT]
 > Requires web build `8b0b5899ed` in ZIP format. A Windows game folder, a Steam backup or a RAR archive won't work. Use files you have the right to use. The kit contains no game archive, compiled engine or saves.
+
+## Gallery
+
+[![Sandy Shores rooftops against the mountains](assets/ace-low.jpg)](assets/ace-low.jpg)
+
+| Alamo Sea from above | Sandy Shores at street level |
+| --- | --- |
+| [![Shoreline](assets/trailers-far.jpg)](assets/trailers-far.jpg) | [![Palm trees along the road](assets/trailers-eye.jpg)](assets/trailers-eye.jpg) |
+
+These 1720 × 1080 frames come from a separate Sandbox camera test with the HUD hidden. The renderer captured them before edge smoothing and MetalFX upscaling. Select any image for the full view.
 
 ## Install
 
@@ -24,6 +34,8 @@ You'll need an Apple Silicon Mac, full Xcode with Metal tools, Git, Python 3, CM
 **3.** Select your ZIP and leave Terminal open. The installer fetches a pinned port revision and build dependencies over the internet. It prints the build log location before compilation.
 
 **4.** In Finder, press **⇧⌘G**, enter `~/Applications`, open **M2 Sustained** and click **Play**.
+
+![Story Mode launcher](assets/launcher.jpg)
 
 <details>
 <summary><strong>Already cloned the repo? Prefer to check the archive first?</strong></summary>
@@ -57,9 +69,46 @@ The Sustained profile targets smooth play on an **M2 MacBook Air with 8 GB unifi
 
 During sustained load the scaler can soften the final image while keeping the internal render resolution fixed. The standalone temperature monitor is separate from this installer.
 
-### What we tested
+## Performance
 
-The original Sustained build averaged **59.95 FPS** across 16 minutes 50 seconds of foreground samples on one M2 Air. That run included menus. It is a baseline for the profile, not a performance guarantee.
+**59.95 FPS on an 8 GB M2 MacBook Air** in the Sustained reference run. Both builds stayed close to 60 FPS early on. Around minute 13, the fixed-output Efficiency build began dipping into the low 50s. Sustained kept a steadier frame rate and reduced its MetalFX output to 85% near minute 14.
+
+[![First 16 minutes of each run showing FPS and CPU and GPU temperatures](assets/benchmark.svg)](assets/benchmark.svg)
+
+| Full session results | Sustained · kit default | Efficiency · comparison |
+| :--- | ---: | ---: |
+| Foreground sample time | 16 min 50 s | 20 min 40 s |
+| Average frame rate | **59.95 FPS** | 59.20 FPS |
+| Lowest 10-second average | **58.7 FPS** | 50.5 FPS |
+| Median display interval | 16.7 ms | 16.7 ms |
+| Peak app memory | 4,313 MB | 4,321 MB |
+| CPU temperature · mean / peak | 70.6 / 93.3 °C | 77.7 / 98.3 °C |
+| GPU temperature · mean / peak | 70.1 / 94.8 °C | 79.2 / 96.2 °C |
+| Forced eviction requests | 0 | 0 |
+
+<details>
+<summary><strong>How to read the results</strong></summary>
+
+These are two prior Story Mode runs on the same laptop, using the builds that informed the kit. Both rendered at 1720 × 1080 with edge smoothing and initially upscaled to 3820 × 2398. Efficiency held full output resolution. The routes, background load and session lengths differed, so these observations cannot isolate the effect of any single change.
+
+- **Frame rate** uses total frames divided by timed foreground seconds, including menus and excluding the final shutdown intervals. The lowest 10-second average is not a 1% low.
+- **Temperatures** use the hottest available sensor for each processor every five seconds across the whole recording, including startup and cooldown. Missing readings are excluded. The recordings lasted 17 min 30 s and 21 min 30 s respectively.
+- **Chart** shows the first 16 minutes from the start of each metric's own recording. Frame timing starts after loading, so its clock differs slightly from sensor time.
+- **Memory** comes from macOS peak process footprint. Both builds used roughly the same amount.
+
+</details>
+
+### Gallery
+
+[![Sandy Shores rooftops against the mountains](assets/ace-low.jpg)](assets/ace-low.jpg)
+
+| Alamo Sea from above | Sandy Shores at street level |
+| --- | --- |
+| [![Shoreline](assets/trailers-far.jpg)](assets/trailers-far.jpg) | [![Palm trees along the road](assets/trailers-eye.jpg)](assets/trailers-eye.jpg) |
+
+These 1720 × 1080 frames come from a separate Sandbox camera test with the HUD hidden. The renderer captured them before edge smoothing and MetalFX upscaling. Select any image for the full view.
+
+## Installer validation
 
 The installer passed archive extraction against 5,829 required files, patch application, launcher compilation and signing in a staged install with cached build inputs. A clean-machine installation and an extended gameplay test of the packaged app are still pending.
 
