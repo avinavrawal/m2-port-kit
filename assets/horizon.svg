@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="324" viewBox="0 0 1280 324" role="img" aria-labelledby="title">
+<title id="title">M2 Port Kit — Apple Silicon edition. A sunset over a coastal skyline.</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#141833"/><stop offset=".48" stop-color="#74428d"/><stop offset=".79" stop-color="#ff8769"/><stop offset="1" stop-color="#ffca89"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#080e20"/><stop offset=".35" stop-color="#0d142b"/><stop offset=".7" stop-color="#141638" stop-opacity="0"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffedac"/><stop offset="1" stop-color="#ff7766"/></linearGradient>
+<pattern id="lights" width="12" height="14" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#ffb18b" opacity=".46"/><rect x="6" y="6" width="3" height="2" fill="#b089d9" opacity=".45"/></pattern>
+<path id="city" d="M590 260V214H633V191H651V160H674V210H689V174H704V136H731V204H753V114H762V92H774V70H778V92H792V114H800V176H820V134H829V118H852V134H862V195H880V163H900V185H925V219H950V201H969V225H1006V211H1026V180H1044V158H1070V194H1088V174H1104V196H1165V145H1190V185H1240V165H1280V265Z"/>
+<g id="palm" fill="#0b1021"><path d="M-11 235Q17 87 0 0Q27 69 5 235Z"/><path d="M0 0Q-66-51-104 15Q-76-3-55 0L-49-8L-48 0Q-26-6 0 4Q-61 0-57 68Q-42 40-27 35L-25 24L-22 31L1 6Q32 28 32 67Q56 21 8 3Q57-9 96 28Q86-15 24-12Q48-35 76-39Q29-55 3-12Q-14-68-52-62Q-18-35-12-12Z"/></g>
+</defs>
+<rect width="1280" height="324" fill="url(#sky)"/>
+<circle cx="966" cy="158" r="106" fill="url(#sun)"/>
+<path d="M854 158H1078M854 172H1078M854 188H1078M854 207H1078M854 228H1078" stroke="#f37c7d" stroke-width="5"/>
+<path fill="#59355e" d="M530 250L681 171L728 188L819 158L930 224L985 205L1132 124L1199 156L1280 112V300H530Z"/>
+<use href="#city" fill="#211938"/><use href="#city" fill="url(#lights)"/>
+<path fill="#10162b" d="M0 256Q540 203 819 246T1280 220V324H0Z"/>
+<path d="M660 278H1194M845 290H1057M937 304H1001M792 301H855M888 271H1112" stroke="#fa9587" opacity=".55" stroke-width="2"/>
+<use href="#palm" transform="translate(1166 91) rotate(9)"/><use href="#palm" transform="translate(1240 166) scale(.74) rotate(-8)"/>
+<rect width="1280" height="324" fill="url(#veil)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#f9f9ff"><g fill="#76eadf"><path d="M68 65l10 9-10 9M84 83h14" stroke="#76eadf" stroke-width="4" fill="none"/><text x="117" y="80" font-size="17" font-weight="bold" letter-spacing="4">APPLE SILICON  /  01</text></g>
+<text x="62" y="188" font-size="98" font-weight="800" letter-spacing="-5">M2 Port Kit</text>
+<text x="69" y="245" fill="#ced5eb" font-size="26">GTA V for macOS  ·  Sustained profile</text></g>
+</svg>
